@@ -1,0 +1,214 @@
+body.light {
+  --bg: #fff;
+  --text: #000;
+  --text-muted: #555;
+  --card: #fafafa;
+  --border: #ddd;
+  --highlight: #eef;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #eee;
+  --text-muted: #aaa;
+  --card: #1e1e1e;
+  --border: #333;
+  --highlight: #333366;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Smooth transition for internal elements */
+.app,
+.app * {
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Sidebar scroll for many personas */
+.sidebar {
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Custom scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+.sidebar::-webkit-scrollbar-track {
+  background: var(--card);
+}
+
+/* Inbox item styles */
+.inbox-item {
+  display: block;
+  width: 100%;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-left 0.25s ease;
+  box-sizing: border-box;
+}
+
+.inbox-item:hover {
+  background: rgba(100, 100, 255, 0.12);
+}
+
+/* Unread with left highlight */
+.inbox-item.unread {
+  border-left: 4px solid dodgerblue;
+  background: var(--highlight);
+  padding-left: 14px;
+}
+
+.inbox-item.read {
+  border-left: 4px solid transparent;
+}
+
+.inbox-item.unread > div:first-child {
+  font-weight: 700;
+}
+
+.inbox-item.read > div:first-child {
+  font-weight: 400;
+}
+
+
+/* Theme toggle button */
+.theme-toggle {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s, border 0.3s, opacity 0.2s;
+}
+.theme-toggle:hover {
+  opacity: 0.85;
+}
+
+/* Polished Message Modal */
+.message-modal {
+  background: var(--card);
+  color: var(--text);
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.25s ease;
+}
+
+.message-modal h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.message-modal button {
+  background: var(--highlight);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.message-modal button:hover {
+  background: var(--border);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive: stack layout on small screens */
+@media (max-width: 768px) {
+  .app {
+    display: block !important;
+    padding: 1rem;
+  }
+  .sidebar {
+    max-height: none;
+    margin-bottom: 1rem;
+  }
+}
+/* Modal nav arrows */
+.modal-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1001;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* left / right positions */
+.modal-nav-arrow.left { left: -18px; }   /* slightly outside modal */
+.modal-nav-arrow.right { right: -18px; } /* slightly outside modal */
+
+.modal-nav-arrow:hover { background: var(--highlight); }
+
+.modal-nav-arrow[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ensure message-modal container is relative so arrows position well */
+.message-modal { position: relative; }
+
+/* optionally keep overlay clickable area dim */
+.modal-overlay { display:flex; align-items:center; justify-content:center; }
+
+/* polish the message content container */
+#messageContent { padding-right: 8px; }
+
+/* small responsive tweak for arrows on mobile */
+@media (max-width: 640px) {
+  .modal-nav-arrow.left { left: 6px; }
+  .modal-nav-arrow.right { right: 6px; }
+  .modal-nav-arrow { width: 36px; height: 36px; font-size: 1rem; }
+}
